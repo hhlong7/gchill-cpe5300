@@ -1,10 +1,7 @@
 numpy<2.4
-pandas
 pytest
 simgrid
-scalesim
 torch
 torchvision
 transformers
 scipy
-anrg.saga
