@@ -1,0 +1,20 @@
+Input: ready kernels R, free cores F, accelerator state A
+On submit: for each kernel k: T(k,-), B(k,-), h(k) = argmin T;
+rank(k)
+1: sort R by rank, highest first
+2: picks <- 0
+3: for each k in R:
+4:      if no resource is free: break
+5:      r <- h(k)
+6:      if r is busy:
+7:          o <- the other resource (CPU judged on the |F| free cores)
+8:          if o is free and finish(k,o) < finish(k,r) and B(k,o) < B(k,r):
+9:              r <- o
+10:     book r until k would finish
+11:     if r is free now: picks <- picks U {(k,r)}
+12: while F != 0 and a CPU pick saves > 1% with one more core:
+13:     give one core to the pick with the largest saving per core
+14: start picks
+15: serve running kernels' dram demands, smallest first
+
+
